@@ -17,3 +17,10 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+
+# Generated outputs
+src/qn_tnn_linear_contraction/figures/
+src/qn_tnn_linear_contraction/benchmarks/results/
+examples/6_benchmark/*.json
+examples/6_benchmark/*.csv
+examples/6_benchmark/*.png
