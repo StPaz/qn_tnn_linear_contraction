@@ -1,0 +1,16 @@
+# Core library (p0-p5) and examples
+numpy
+matplotlib
+
+# Benchmarks (benchmarks/planners.py); tests.py skips its checks if these are missing
+opt_einsum
+cotengra
+
+# Running the example notebooks
+jupyter
+
+# Optional: enables the "kahypar" method in cotengra (detected at runtime, falls back to "greedy")
+# kahypar
+
+# Not installable with pip: benchmarks/2_execution (optional) needs Julia >= 1.10 on the PATH, plus
+#   julia -e 'using Pkg; Pkg.add(["ITensors", "TensorOperations", "JSON"])'

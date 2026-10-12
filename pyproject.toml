@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qn_tnn_linear_contraction"
+version = "0.1.0"
+description = "Optimal linear contraction ordering for U(1)-symmetric tree tensor networks under the qn-cost"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+benchmarks = ["opt_einsum", "cotengra"]
+notebooks = ["jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.jl", "*.json"]
