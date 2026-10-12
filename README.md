@@ -162,9 +162,6 @@ src/qn_tnn_linear_contraction/   the package (below)
 | | `make_figures.py` | renders `figures/` |
 | `figures/` | | one labelled figure per example network |
 
-Not included, by design: the module / Glue Lemma machinery, Symmetric
-TensorIKKBZ, and the complexity material.
-
 ## Quick start
 
 ```python
