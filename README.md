@@ -70,7 +70,7 @@ The first Julia run precompiles ITensors (a few minutes).
 
 **6. Optional: the Julia step of `examples/6_benchmark`.** In
 `01_time_and_cost_on_mps_ttn_ht_ftps.ipynb`, the fourth row of each figure (ITensor
-contraction time) and planner e (ITensor's `optimal_contraction_sequence`) are read
+contraction time) is read
 from `exec_output_closed.json` and `exec_output_open.json`; until those exist the
 panels say "needs the Julia step". With Julia installed as in step 5:
 
@@ -79,18 +79,18 @@ panels say "needs the Julia step". With Julia installed as in step 5:
    `exec_input_open.json` next to the notebook and print the Julia command.
    Run every cell above them first: `run`, `export_jobs` and `merge_itensor` are
    defined in the harness cell, so a fresh kernel raises `NameError` otherwise.
-2. From the notebook's folder, run Julia on both inputs (the last argument must
-   equal `ITENSOR_MAX_N` in the harness cell):
+2. From the notebook's folder, run Julia on both inputs (the last argument, `0`, leaves out
+   ITensor's own `optimal_contraction_sequence`, which this benchmark does not use):
 
    ```bash
    cd examples/6_benchmark
    EXEC=../../src/qn_tnn_linear_contraction/benchmarks/2_execution/execute.jl
-   julia $EXEC exec_input_closed.json exec_output_closed.json 18
-   julia $EXEC exec_input_open.json   exec_output_open.json   18
+   julia $EXEC exec_input_closed.json exec_output_closed.json 0
+   julia $EXEC exec_input_open.json   exec_output_open.json   0
    ```
 
 3. Back in the notebook, run the `merge_itensor(...)` / `plot(...)` cells, the
-   tables and the checkpoint. `merge_itensor` asserts that ITensor's block-pair
+   tables and the checkpoint. `merge_itensor` asserts that the block-pair
    count equals the qn-cost of every order, and is safe to run twice.
 
 The merge matches Julia's output to the jobs by key, so do not change `NS`, `NS_HT`,
